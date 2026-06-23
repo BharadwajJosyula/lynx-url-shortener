@@ -1,0 +1,18 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Url {
+  id          String   @id @default(uuid())
+  originalUrl String
+  shortCode   String   @unique
+  clicks      Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([shortCode]) // <-- Tell interviewers: "I B-Tree indexed this for O(log n) lookup"
+}
